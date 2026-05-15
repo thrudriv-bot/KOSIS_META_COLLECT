@@ -1,0 +1,21 @@
+[project]
+name = "kosis-meta-mcp"
+version = "0.1.0"
+description = "MCP server for collecting KOSIS statistics table metadata."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=1.0.0",
+]
+
+[project.scripts]
+kosis-meta-mcp = "kosis_meta_mcp.server:main"
+kosis-collect-tables = "kosis_meta_mcp.cli:main"
+kosis-collect-meta-excel = "kosis_meta_mcp.export_cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
